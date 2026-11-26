@@ -1,0 +1,14 @@
+<div #map class="map"></div>
+
+<app-toolbar [profile]="profileId()"
+             [showSearch]="!hideSearch"
+             [loading]="loading()"
+             (profileSelected)="selectProfile($event)" />
+
+<app-legend [visible]="legendVisible()"
+            [title]="legendTitle()"
+            [stats]="stats()"
+            [maxCount]="maxCount()"
+            [ramp]="settings.ramp()"
+            [plain]="settings.isPlain()"
+            [hoverCount]="hoverCount()" />

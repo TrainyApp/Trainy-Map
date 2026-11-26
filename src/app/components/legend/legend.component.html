@@ -1,0 +1,28 @@
+<div class="name">{{ title() }}</div>
+
+<div class="stats">
+  <div><span class="v">{{ stats().trackKm | number:'1.0-0':'en' }}</span><span class="l">km track</span></div>
+  <div><span class="v">{{ stats().riddenKm | number:'1.0-0':'en' }}</span><span class="l">km ridden</span></div>
+  <div><span class="v">{{ stats().trips | number:'1.0-0':'en' }}</span><span class="l">{{ stats().trips === 1 ? 'trip' : 'trips' }}</span></div>
+</div>
+
+@if (!plain()) {
+  <div class="caption">Times traveled</div>
+  @if (maxCount() <= 1) {
+    <div class="single">
+      <span class="swatch" [style.background]="ramp()[0]"></span>
+      <span>1×</span>
+    </div>
+  } @else {
+    <div class="bar" [style.background]="gradient()">
+      <div class="cursor"
+           [class.off]="cursorPos() === null"
+           [style.left.%]="cursorPos() ?? 0"></div>
+    </div>
+    <div class="ticks">
+      @for (tick of ticks(); track tick.value) {
+        <span [style.left.%]="tick.pos" [style.transform]="'translateX(-' + tick.pos + '%)'">{{ tick.value | number:'1.0-0':'en' }}×</span>
+      }
+    </div>
+  }
+}

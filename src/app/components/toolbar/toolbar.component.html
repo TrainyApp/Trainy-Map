@@ -1,0 +1,53 @@
+<div class="bar" matAutocompleteOrigin #origin="matAutocompleteOrigin">
+  @if (showSearch()) {
+    <mat-icon class="lead">search</mat-icon>
+    <input #field
+           type="text"
+           placeholder="Search profile…"
+           autocomplete="off"
+           spellcheck="false"
+           aria-label="Search profile"
+           [formControl]="control"
+           [matAutocomplete]="auto"
+           [matAutocompleteConnectedTo]="origin"
+           (input)="refresh()"
+           (focus)="refresh()"
+           (keydown.enter)="enter()"
+           (keydown.escape)="escape()"/>
+    @if (profile()) {
+      <button mat-icon-button class="small" aria-label="Back to global feed" matTooltip="Global feed"
+              (click)="done(null)">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+    <span class="sep"></span>
+  }
+  <app-settings-menu />
+</div>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" class="progress" />
+}
+
+<mat-autocomplete #auto="matAutocomplete"
+                  [autoActiveFirstOption]="true"
+                  [displayWith]="displayWith"
+                  (optionSelected)="selected($event)"
+                  class="toolbar-panel">
+  @let s = state();
+  @if (s === null) {
+    <mat-option disabled class="note">Searching…</mat-option>
+  } @else {
+    @if (s.note) {
+      <mat-option disabled class="note">{{ s.note }}</mat-option>
+    }
+    @for (option of s.options; track option.profile) {
+      <mat-option [value]="option">
+        <span class="label">{{ option.label }}</span>
+        @if (option.sub) {
+          <span class="sub">{{ option.sub }}</span>
+        }
+      </mat-option>
+    }
+  }
+</mat-autocomplete>
