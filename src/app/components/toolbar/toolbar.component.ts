@@ -8,6 +8,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {SettingsMenuComponent} from '../settings-menu/settings-menu.component';
+import {AccountMenuComponent} from '../account-menu/account-menu.component';
 import {catchError, map, of, startWith, Subject, switchMap, timer} from 'rxjs';
 import {TrainyService, TrainyUser} from '../../services/trainy.service';
 
@@ -29,7 +30,7 @@ const GLOBAL: SearchState = {options: [{label: 'Global feed', sub: 'everyone', p
   selector: 'app-toolbar',
   imports: [
     ReactiveFormsModule, MatAutocompleteModule, MatIconModule, MatButtonModule,
-    MatProgressBarModule, MatTooltipModule, SettingsMenuComponent,
+    MatProgressBarModule, MatTooltipModule, SettingsMenuComponent, AccountMenuComponent,
   ],
   templateUrl: './toolbar.component.html',
   styleUrl: './toolbar.component.scss',

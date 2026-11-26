@@ -8,7 +8,7 @@ export interface Settings {
   palette: PaletteId;
 }
 
-export const PALETTES: Record<Exclude<PaletteId, 'plain'>, string[]> = {
+const PALETTES: Record<Exclude<PaletteId, 'plain'>, string[]> = {
   heat: ['#423c81', '#33628d', '#25858d', '#26a584', '#53c468', '#a5da35', '#fde725', '#ff9d2e', '#e6332a'],
   red: ['#7c2a23', '#9c362c', '#bc4338', '#d95548', '#f06f5f', '#f89282', '#ffb3a6'],
 };

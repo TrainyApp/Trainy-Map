@@ -1,6 +1,6 @@
 import type {Feature, FeatureCollection, GeoJSON, Geometry, LineString, Position} from 'geojson';
 
-export interface Line {
+interface Line {
   coords: Position[];
   count: number;
   trip: string | null;
@@ -14,12 +14,12 @@ export interface RouteStats {
   trips: number;
 }
 
-export interface SegmentProps {
+interface SegmentProps {
   count: number;
   trip: string | null;
 }
 
-export interface Segmented {
+interface Segmented {
   geojson: FeatureCollection<LineString, SegmentProps>;
   maxCount: number;
   stats: RouteStats;
@@ -52,7 +52,7 @@ export function extractLines(geojson: GeoJSON | null | undefined, out: Line[] = 
   return out;
 }
 
-export function countTrips(geojson: GeoJSON | null | undefined): number {
+function countTrips(geojson: GeoJSON | null | undefined): number {
   if (!geojson) return 0;
   switch (geojson.type) {
     case 'FeatureCollection':

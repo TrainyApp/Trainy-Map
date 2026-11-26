@@ -63,6 +63,12 @@ export class TrainyService {
     }
   }
 
+  async clearCache(): Promise<void> {
+    try {
+      await caches.delete(POLYLINE_CACHE);
+    } catch {}
+  }
+
   async writeCache(url: string, text: string): Promise<void> {
     try {
       const cache = await caches.open(POLYLINE_CACHE);
